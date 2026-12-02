@@ -4,35 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Report road-related problems through StreetSync and help build safer communities.">
-
     <title>Report an Issue | StreetSync</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="css/style.css">
-
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* REPORT PAGE */
-
         .report-page {
             min-height: 100vh;
             background: #f7f8ff;
             font-family: 'DM Sans', sans-serif;
             color: #17213c;
         }
-
         .report-header {
-            background: #ffffff;
+            background: #fff;
             border-bottom: 1px solid #e9ebf3;
         }
-
         .report-header-inner {
             max-width: 1150px;
             margin: auto;
@@ -42,7 +34,6 @@
             justify-content: space-between;
             gap: 20px;
         }
-
         .report-logo {
             display: flex;
             align-items: center;
@@ -53,26 +44,17 @@
             font-size: 25px;
             font-weight: 800;
         }
-
         .report-logo-icon {
             width: 42px;
             height: 42px;
             display: grid;
             place-items: center;
-            color: #ffffff;
+            color: #fff;
             background: linear-gradient(135deg, #5267e9, #8058e8);
             border-radius: 12px;
         }
-
-        .report-logo-icon svg {
-            width: 23px;
-            height: 23px;
-        }
-
-        .report-logo span:last-child span {
-            color: #8058e8;
-        }
-
+        .report-logo-icon svg { width: 23px; height: 23px; }
+        .report-logo span:last-child span { color: #8058e8; }
         .report-back {
             display: inline-flex;
             align-items: center;
@@ -82,22 +64,16 @@
             font-weight: 700;
             font-size: 14px;
         }
-
-        .report-back:hover {
-            color: #8058e8;
-        }
-
+        .report-back:hover { color: #8058e8; }
         .report-main {
             max-width: 850px;
             margin: 0 auto;
             padding: 55px 20px 75px;
         }
-
         .report-heading {
             text-align: center;
             margin-bottom: 35px;
         }
-
         .report-eyebrow {
             display: inline-block;
             padding: 8px 15px;
@@ -107,9 +83,8 @@
             color: #5267e9;
             font-size: 12px;
             font-weight: 700;
-            letter-spacing: 0.5px;
+            letter-spacing: .5px;
         }
-
         .report-heading h1 {
             font-family: 'Outfit', sans-serif;
             font-size: clamp(30px, 5vw, 43px);
@@ -117,11 +92,7 @@
             line-height: 1.2;
             margin-bottom: 13px;
         }
-
-        .report-heading h1 span {
-            color: #5267e9;
-        }
-
+        .report-heading h1 span { color: #5267e9; }
         .report-heading p {
             max-width: 580px;
             margin: auto;
@@ -129,15 +100,13 @@
             font-size: 15px;
             line-height: 1.7;
         }
-
         .report-card {
             padding: 38px;
-            background: #ffffff;
+            background: #fff;
             border: 1px solid #e9ebf3;
             border-radius: 20px;
-            box-shadow: 0 15px 45px rgba(47, 64, 145, 0.07);
+            box-shadow: 0 15px 45px rgba(47,64,145,.07);
         }
-
         .form-section-title {
             display: flex;
             align-items: center;
@@ -146,7 +115,6 @@
             padding-bottom: 15px;
             border-bottom: 1px solid #edf0f7;
         }
-
         .form-section-title > span {
             width: 36px;
             height: 36px;
@@ -156,51 +124,35 @@
             background: #eef0ff;
             color: #5267e9;
         }
-
-        .form-section-title svg {
-            width: 19px;
-            height: 19px;
-        }
-
+        .form-section-title svg { width: 19px; height: 19px; }
         .form-section-title h2 {
             font-family: 'Outfit', sans-serif;
             font-size: 19px;
             font-weight: 700;
         }
-
         .report-form {
             display: flex;
             flex-direction: column;
             gap: 28px;
         }
-
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0,1fr));
             gap: 21px;
         }
-
         .form-group {
             display: flex;
             flex-direction: column;
             gap: 9px;
             min-width: 0;
         }
-
-        .form-group.full-width {
-            grid-column: 1 / -1;
-        }
-
+        .form-group.full-width { grid-column: 1 / -1; }
         .form-group label {
             color: #27324b;
             font-size: 13px;
             font-weight: 700;
         }
-
-        .required {
-            color: #e05269;
-        }
-
+        .required { color: #e05269; }
         .form-group input,
         .form-group select,
         .form-group textarea {
@@ -208,38 +160,31 @@
             padding: 13px 14px;
             border: 1px solid #dfe3ee;
             border-radius: 10px;
-            background: #ffffff;
+            background: #fff;
             color: #17213c;
             font-family: 'DM Sans', sans-serif;
             font-size: 14px;
             outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            transition: border-color .2s, box-shadow .2s;
         }
-
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
             border-color: #6574ed;
-            box-shadow: 0 0 0 3px rgba(82, 103, 233, 0.12);
+            box-shadow: 0 0 0 3px rgba(82,103,233,.12);
         }
-
         .form-group input::placeholder,
-        .form-group textarea::placeholder {
-            color: #a0a8ba;
-        }
-
+        .form-group textarea::placeholder { color: #a0a8ba; }
         .form-group textarea {
             min-height: 125px;
             resize: vertical;
             line-height: 1.6;
         }
-
         .form-help {
             color: #8992a6;
             font-size: 12px;
             line-height: 1.5;
         }
-
         .upload-area {
             display: flex;
             flex-direction: column;
@@ -253,41 +198,22 @@
             background: #fafaff;
             text-align: center;
             cursor: pointer;
-            transition: 0.2s;
+            transition: .2s;
         }
-
         .upload-area:hover {
             border-color: #6574ed;
             background: #f4f5ff;
         }
-
-        .upload-area svg {
-            width: 30px;
-            height: 30px;
-            color: #6574ed;
-        }
-
-        .upload-area strong {
-            color: #27324b;
-            font-size: 13px;
-        }
-
-        .upload-area span {
-            color: #8992a6;
-            font-size: 12px;
-        }
-
-        .upload-area input {
-            display: none;
-        }
-
+        .upload-area svg { width: 30px; height: 30px; color: #6574ed; }
+        .upload-area strong { color: #27324b; font-size: 13px; }
+        .upload-area span { color: #8992a6; font-size: 12px; }
+        .upload-area input { display: none; }
         .file-name {
             color: #5267e9;
             font-size: 12px;
             font-weight: 700;
             overflow-wrap: anywhere;
         }
-
         .report-submit {
             width: 100%;
             min-height: 52px;
@@ -297,40 +223,33 @@
             gap: 10px;
             border: none;
             border-radius: 11px;
-            background: linear-gradient(135deg, #5267e9, #8058e8);
-            color: #ffffff;
-            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg,#5267e9,#8058e8);
+            color: #fff;
+            font-family: 'DM Sans',sans-serif;
             font-size: 15px;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 8px 20px rgba(82, 103, 233, 0.2);
-            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 20px rgba(82,103,233,.2);
+            transition: transform .2s, box-shadow .2s;
         }
-
-        .report-submit:hover {
+        .report-submit:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(82, 103, 233, 0.28);
+            box-shadow: 0 12px 25px rgba(82,103,233,.28);
         }
-
-        .report-submit svg {
-            width: 18px;
-            height: 18px;
+        .report-submit:disabled {
+            opacity: .7;
+            cursor: not-allowed;
         }
-
+        .report-submit svg { width: 18px; height: 18px; }
         .report-message {
             display: none;
             padding: 15px;
+            margin-bottom: 15px;
             border-radius: 10px;
-            background: #eaf8f0;
-            color: #23784e;
             font-size: 14px;
             line-height: 1.6;
         }
-
-        .report-message.show {
-            display: block;
-        }
-
+        .report-message.show { display: block; }
         .report-note {
             margin-top: 20px;
             color: #8992a6;
@@ -338,347 +257,289 @@
             line-height: 1.6;
             text-align: center;
         }
-
         .report-footer {
             padding: 22px 15px;
-            background: #ffffff;
+            background: #fff;
             border-top: 1px solid #e9ebf3;
             text-align: center;
             color: #8992a6;
             font-size: 12px;
         }
-
-        @media (max-width: 600px) {
-            .report-header-inner {
-                padding: 14px 17px;
-            }
-
-            .report-logo {
-                font-size: 21px;
-            }
-
-            .report-main {
-                padding: 38px 14px 50px;
-            }
-
-            .report-card {
-                padding: 23px 17px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-                gap: 18px;
-            }
-
-            .form-group.full-width {
-                grid-column: auto;
-            }
-
-            .report-heading h1 {
-                font-size: 32px;
-            }
+        @media (max-width:600px) {
+            .report-header-inner { padding: 14px 17px; }
+            .report-logo { font-size: 21px; }
+            .report-main { padding: 38px 14px 50px; }
+            .report-card { padding: 23px 17px; }
+            .form-grid { grid-template-columns: 1fr; gap: 18px; }
+            .form-group.full-width { grid-column: auto; }
+            .report-heading h1 { font-size: 32px; }
         }
     </style>
 </head>
 
 <body class="report-page">
 
-    <!-- HEADER -->
-    <header class="report-header">
-        <div class="report-header-inner">
+<header class="report-header">
+    <div class="report-header-inner">
+        <a href="index.html" class="report-logo">
+            <span class="report-logo-icon"><i data-lucide="route"></i></span>
+            <span>Street<span>Sync</span></span>
+        </a>
+        <a href="index.html" class="report-back">
+            <i data-lucide="arrow-left"></i> Back to Home
+        </a>
+    </div>
+</header>
 
-            <a href="index.html" class="report-logo">
-                <span class="report-logo-icon">
-                    <i data-lucide="route"></i>
-                </span>
+<main class="report-main">
+    <section class="report-heading">
+        <span class="report-eyebrow">MAKE YOUR VOICE COUNT</span>
+        <h1>Report a Road <span>Issue</span></h1>
+        <p>
+            Spotted a road problem in your community?
+            Share the details with us and help make
+            your surroundings safer for everyone.
+        </p>
+    </section>
 
-                <span>Street<span>Sync</span></span>
-            </a>
+    <section class="report-card">
+        <form id="reportForm" class="report-form">
 
-            <a href="index.html" class="report-back">
-                <i data-lucide="arrow-left"></i>
-                Back to Home
-            </a>
-
-        </div>
-    </header>
-
-
-    <!-- MAIN CONTENT -->
-    <main class="report-main">
-
-        <section class="report-heading">
-
-            <span class="report-eyebrow">
-                MAKE YOUR VOICE COUNT
-            </span>
-
-            <h1>
-                Report a Road <span>Issue</span>
-            </h1>
-
-            <p>
-                Spotted a road problem in your community?
-                Share the details with us and help make
-                your surroundings safer for everyone.
-            </p>
-
-        </section>
-
-
-        <!-- REPORT FORM -->
-        <section class="report-card">
-
-            <form id="reportForm" class="report-form">
-
-                <!-- ISSUE DETAILS -->
-                <div>
-
-                    <div class="form-section-title">
-                        <span>
-                            <i data-lucide="alert-circle"></i>
-                        </span>
-
-                        <h2>Issue Information</h2>
-                    </div>
-
-                    <div class="form-grid">
-
-                        <div class="form-group">
-                            <label for="issueTitle">
-                                Issue Title <span class="required">*</span>
-                            </label>
-
-                            <input
-                                type="text"
-                                id="issueTitle"
-                                name="issueTitle"
-                                placeholder="Example: Large pothole near bus stop"
-                                maxlength="100"
-                                required
-                            >
-                        </div>
-
-
-                        <div class="form-group">
-                            <label for="category">
-                                Issue Category <span class="required">*</span>
-                            </label>
-
-                            <select id="category" name="category" required>
-                                <option value="">Select a category</option>
-                                <option value="Potholes">Potholes</option>
-                                <option value="Damaged Roads">Damaged Roads</option>
-                                <option value="Street Lighting">Street Lighting</option>
-                                <option value="Waterlogging">Waterlogging</option>
-                                <option value="Road Safety">Road Safety</option>
-                                <option value="Footpath Damage">Footpath Damage</option>
-                                <option value="Road Signboards">Road Signboards</option>
-                                <option value="Other Issues">Other Issues</option>
-                            </select>
-                        </div>
-
-
-                        <div class="form-group">
-                            <label for="severity">
-                                Issue Severity <span class="required">*</span>
-                            </label>
-
-                            <select id="severity" name="severity" required>
-                                <option value="">Select severity</option>
-                                <option value="Low">Low</option>
-                                <option value="Medium">Medium</option>
-                                <option value="High">High</option>
-                                <option value="Critical">Critical</option>
-                            </select>
-
-                            <span class="form-help">
-                                Choose based on the impact of the issue.
-                            </span>
-                        </div>
-
-
-                        <div class="form-group">
-                            <label for="location">
-                                Issue Location <span class="required">*</span>
-                            </label>
-
-                            <input
-                                type="text"
-                                id="location"
-                                name="location"
-                                placeholder="Enter street, area or landmark"
-                                maxlength="200"
-                                required
-                            >
-                        </div>
-
-
-                        <div class="form-group full-width">
-                            <label for="description">
-                                Issue Description <span class="required">*</span>
-                            </label>
-
-                            <textarea
-                                id="description"
-                                name="description"
-                                placeholder="Describe the road issue and explain where it is located..."
-                                minlength="10"
-                                maxlength="1000"
-                                required
-                            ></textarea>
-
-                            <span class="form-help">
-                                Please provide at least 10 characters.
-                            </span>
-                        </div>
-
-                    </div>
-
+            <div>
+                <div class="form-section-title">
+                    <span><i data-lucide="alert-circle"></i></span>
+                    <h2>Issue Information</h2>
                 </div>
 
-
-                <!-- PHOTO UPLOAD -->
-                <div>
-
-                    <div class="form-section-title">
-                        <span>
-                            <i data-lucide="image-plus"></i>
-                        </span>
-
-                        <h2>Add a Photo</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="issueTitle">Issue Title <span class="required">*</span></label>
+                        <input type="text" id="issueTitle" maxlength="100"
+                            placeholder="Example: Large pothole near bus stop" required>
                     </div>
 
                     <div class="form-group">
-
-                        <label for="issuePhoto">
-                            Upload an issue photograph (optional)
-                        </label>
-
-                        <label class="upload-area" for="issuePhoto">
-
-                            <i data-lucide="cloud-upload"></i>
-
-                            <strong>Click to upload a photo</strong>
-
-                            <span>PNG, JPG or JPEG · Maximum 5 MB</span>
-
-                            <input
-                                type="file"
-                                id="issuePhoto"
-                                name="issuePhoto"
-                                accept="image/png,image/jpeg"
-                            >
-
-                            <span id="fileName" class="file-name"></span>
-
-                        </label>
-
+                        <label for="category">Issue Category <span class="required">*</span></label>
+                        <select id="category" required>
+                            <option value="">Select a category</option>
+                            <option value="Potholes">Potholes</option>
+                            <option value="Damaged Roads">Damaged Roads</option>
+                            <option value="Street Lighting">Street Lighting</option>
+                            <option value="Waterlogging">Waterlogging</option>
+                            <option value="Road Safety">Road Safety</option>
+                            <option value="Footpath Damage">Footpath Damage</option>
+                            <option value="Road Signboards">Road Signboards</option>
+                            <option value="Other Issues">Other Issues</option>
+                        </select>
                     </div>
 
+                    <div class="form-group">
+                        <label for="severity">Issue Severity <span class="required">*</span></label>
+                        <select id="severity" required>
+                            <option value="">Select severity</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                        <span class="form-help">Choose based on the impact of the issue.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Issue Location <span class="required">*</span></label>
+                        <input type="text" id="location" maxlength="200"
+                            placeholder="Enter street, area or landmark" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Issue Description <span class="required">*</span></label>
+                        <textarea id="description" minlength="10" maxlength="1000"
+                            placeholder="Describe the road issue and explain where it is located..."
+                            required></textarea>
+                        <span class="form-help">Please provide at least 10 characters.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="form-section-title">
+                    <span><i data-lucide="image-plus"></i></span>
+                    <h2>Add a Photo</h2>
                 </div>
 
-
-                <!-- SUBMIT -->
-                <div>
-
-                    <div id="reportMessage" class="report-message" role="status" aria-live="polite"></div>
-
-                    <button type="submit" class="report-submit">
-                        Submit Road Issue
-                        <i data-lucide="arrow-right"></i>
-                    </button>
-
-                    <p class="report-note">
-                        Fields marked with * are required.
-                        This is currently a frontend demonstration;
-                        submitted reports are not saved to a database yet.
-                    </p>
-
+                <div class="form-group">
+                    <label for="issuePhoto">Upload an issue photograph (optional)</label>
+                    <label class="upload-area" for="issuePhoto">
+                        <i data-lucide="cloud-upload"></i>
+                        <strong>Click to upload a photo</strong>
+                        <span>PNG, JPG or JPEG · Maximum 5 MB</span>
+                        <input type="file" id="issuePhoto" accept="image/png,image/jpeg">
+                        <span id="fileName" class="file-name"></span>
+                    </label>
                 </div>
+            </div>
 
-            </form>
+            <div>
+                <div id="reportMessage" class="report-message" role="status" aria-live="polite"></div>
+                <button type="submit" class="report-submit">
+                    Submit Road Issue <i data-lucide="arrow-right"></i>
+                </button>
+                <p class="report-note">
+                    Fields marked with * are required.
+                    Your reports are saved in the StreetSync database.
+                </p>
+            </div>
 
-        </section>
+        </form>
+    </section>
+</main>
 
-    </main>
+<footer class="report-footer">
+    © <span id="currentYear"></span> StreetSync.
+    Connecting People. Improving Roads.
+</footer>
 
+<script>
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
 
-    <!-- FOOTER -->
-    <footer class="report-footer">
-        © <span id="currentYear"></span> StreetSync.
-        Connecting People. Improving Roads.
-    </footer>
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
 
+    const reportForm = document.getElementById("reportForm");
+    const issuePhoto = document.getElementById("issuePhoto");
+    const fileName = document.getElementById("fileName");
+    const reportMessage = document.getElementById("reportMessage");
+    const submitButton = reportForm.querySelector('button[type="submit"]');
 
-    <!-- JAVASCRIPT -->
-    <script>
-        // Initialize Lucide icons
-        if (window.lucide) {
-            window.lucide.createIcons();
+    function showMessage(message, isSuccess) {
+        reportMessage.textContent = message;
+        reportMessage.classList.add("show");
+        reportMessage.style.background = isSuccess ? "#eaf8f0" : "#fdecec";
+        reportMessage.style.color = isSuccess ? "#23784e" : "#b42318";
+        reportMessage.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    issuePhoto.addEventListener("change", function () {
+        const photo = this.files[0];
+        fileName.textContent = "";
+
+        if (!photo) return;
+
+        if (!["image/jpeg", "image/png"].includes(photo.type)) {
+            showMessage("Please select a JPG or PNG image.", false);
+            this.value = "";
+            return;
         }
 
-        // Update footer year
-        document.getElementById("currentYear").textContent =
-            new Date().getFullYear();
+        if (photo.size > 5 * 1024 * 1024) {
+            showMessage("The image must be smaller than 5 MB.", false);
+            this.value = "";
+            return;
+        }
 
-        const reportForm = document.getElementById("reportForm");
-        const issuePhoto = document.getElementById("issuePhoto");
-        const fileName = document.getElementById("fileName");
-        const reportMessage = document.getElementById("reportMessage");
+        fileName.textContent = "Selected: " + photo.name;
+        reportMessage.classList.remove("show");
+    });
 
-        // Display selected file name
-        issuePhoto.addEventListener("change", function () {
+    reportForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-            const file = this.files[0];
+        if (!reportForm.checkValidity()) {
+            reportForm.reportValidity();
+            return;
+        }
 
-            fileName.textContent = "";
+        let user;
 
-            if (!file) {
+        try {
+            const savedUser = localStorage.getItem("streetSyncUser");
+
+            if (!savedUser) {
+                showMessage("Please log in before submitting a report.", false);
                 return;
             }
 
-            const allowedTypes = ["image/jpeg", "image/png"];
-            const maxSize = 5 * 1024 * 1024;
+            user = JSON.parse(savedUser);
 
-            if (!allowedTypes.includes(file.type)) {
-                alert("Please select a JPG or PNG image.");
-                this.value = "";
-                return;
+            if (!user.id) {
+                throw new Error("Your login session is invalid. Please log in again.");
             }
+        } catch (error) {
+            showMessage(error.message || "Unable to read your login details. Please log in again.", false);
+            return;
+        }
 
-            if (file.size > maxSize) {
-                alert("The image must be smaller than 5 MB.");
-                this.value = "";
-                return;
-            }
+        const photo = issuePhoto.files[0];
 
-            fileName.textContent = "Selected: " + file.name;
-        });
+        if (photo && !["image/jpeg", "image/png"].includes(photo.type)) {
+            showMessage("Please select a valid JPG or PNG image.", false);
+            return;
+        }
 
-        // Validate and submit the demonstration form
-        reportForm.addEventListener("submit", function (event) {
+        if (photo && photo.size > 5 * 1024 * 1024) {
+            showMessage("Photo must be smaller than 5 MB.", false);
+            return;
+        }
 
-            event.preventDefault();
+        const formData = new FormData();
+        formData.append("user_id", user.id);
+        formData.append("title", document.getElementById("issueTitle").value.trim());
+        formData.append("category", document.getElementById("category").value);
+        formData.append("severity", document.getElementById("severity").value);
+        formData.append("location", document.getElementById("location").value.trim());
+        formData.append("description", document.getElementById("description").value.trim());
 
-            if (!reportForm.checkValidity()) {
-                reportForm.reportValidity();
-                return;
-            }
+        if (photo) {
+            formData.append("photo", photo);
+        }
 
-            reportMessage.textContent =
-                "Your form has passed frontend validation! " +
-                "Database submission will be available after the backend is connected.";
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting Report...";
+        reportMessage.classList.remove("show");
 
-            reportMessage.classList.add("show");
-
-            reportMessage.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
+        try {
+            const response = await fetch("http://127.0.0.1:5000/api/reports", {
+                method: "POST",
+                body: formData
             });
 
-        });
-    </script>
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Unable to submit your report.");
+            }
+
+            showMessage(
+                "Report submitted successfully! Taking you to My Reports...",
+                true
+            );
+
+            submitButton.textContent = "Report Submitted";
+
+            // Navigate to My Reports after successful database submission.
+            window.setTimeout(function () {
+                window.location.assign("./my-reports.html");
+            }, 1500);
+
+        } catch (error) {
+            showMessage(
+                error.message === "Failed to fetch"
+                    ? "Cannot connect to the server. Please check that Flask is running."
+                    : error.message,
+                false
+            );
+
+            submitButton.disabled = false;
+            submitButton.innerHTML = 'Submit Road Issue <i data-lucide="arrow-right"></i>';
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        }
+    });
+</script>
 
 </body>
 </html>

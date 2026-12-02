@@ -390,58 +390,122 @@
     </footer>
 
 
-    <script>
-        // Initialize Lucide icons
+   
+
+<script>
+    // Initialize Lucide icons
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+
+    // Update footer year
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+    const loginForm = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+
+    // Show or hide password
+    togglePassword.addEventListener("click", function () {
+        const isHidden = passwordInput.type === "password";
+
+        passwordInput.type = isHidden ? "text" : "password";
+
+        this.setAttribute(
+            "aria-label",
+            isHidden ? "Hide password" : "Show password"
+        );
+
+        this.innerHTML = isHidden
+            ? '<i data-lucide="eye-off"></i>'
+            : '<i data-lucide="eye"></i>';
+
         if (window.lucide) {
             window.lucide.createIcons();
         }
+    });
 
-        // Current year
-        document.getElementById("currentYear").textContent =
-            new Date().getFullYear();
+    // Connect login form to Flask backend
+    loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-        const passwordInput = document.getElementById("password");
-        const togglePassword = document.getElementById("togglePassword");
-        const loginForm = document.getElementById("loginForm");
-        const message = document.getElementById("message");
+        if (!loginForm.checkValidity()) {
+            loginForm.reportValidity();
+            return;
+        }
 
-        // Show or hide password
-        togglePassword.addEventListener("click", function () {
+        message.className = "message";
+        message.textContent = "";
 
-            const isHidden = passwordInput.type === "password";
+        const submitButton = loginForm.querySelector(
+            'button[type="submit"]'
+        );
 
-            passwordInput.type = isHidden ? "text" : "password";
+        submitButton.disabled = true;
+        submitButton.textContent = "Logging in...";
 
-            this.setAttribute(
-                "aria-label",
-                isHidden ? "Hide password" : "Show password"
+        const loginData = {
+            email: document.getElementById("email").value.trim(),
+            password: passwordInput.value
+        };
+
+        try {
+            const response = await fetch(
+                "http://127.0.0.1:5000/api/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(loginData)
+                }
             );
 
-            this.innerHTML = isHidden
-                ? '<i data-lucide="eye-off"></i>'
-                : '<i data-lucide="eye"></i>';
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Login failed.");
+            }
+
+            // Save logged-in user's information
+            localStorage.setItem(
+                "streetSyncUser",
+                JSON.stringify(result.user)
+            );
+
+            message.textContent =
+                "Login successful! Welcome, " +
+                result.user.full_name + ". Redirecting...";
+
+            message.classList.add("show");
+
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 1500);
+
+        } catch (error) {
+            message.textContent =
+                error.message === "Failed to fetch"
+                    ? "Cannot connect to the server. Please check Flask."
+                    : error.message;
+
+            message.classList.add("show");
+            message.style.background = "#fdecec";
+            message.style.color = "#b42318";
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.innerHTML =
+                'Login to StreetSync <i data-lucide="arrow-right"></i>';
 
             if (window.lucide) {
                 window.lucide.createIcons();
             }
-        });
-
-        // Frontend demonstration login
-        loginForm.addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            if (!loginForm.checkValidity()) {
-                loginForm.reportValidity();
-                return;
-            }
-
-            message.textContent =
-                "Your login form is valid! Actual account authentication will work after the backend is connected.";
-
-            message.classList.add("show");
-        });
-    </script>
+        }
+    });
+</script>
 
 </body>
 </html>

@@ -32,7 +32,6 @@ if (menuToggle && navLinks) {
         initializeIcons();
     });
 
-    // Close menu after clicking a navigation link
     navLinks.querySelectorAll("a").forEach(link => {
 
         link.addEventListener("click", () => {
@@ -98,8 +97,78 @@ window.addEventListener("resize", () => {
 
 });
 
-// 6. Initialize all page icons
+// 6. Update navbar based on login status
+function updateNavbar() {
+
+    const navActions = document.querySelector(".nav-actions");
+
+    if (!navActions) return;
+
+    const savedUser = localStorage.getItem("streetSyncUser");
+
+    if (savedUser) {
+
+        try {
+
+            const user = JSON.parse(savedUser);
+
+            if (!user || !user.full_name) {
+                throw new Error("Invalid user information");
+            }
+
+            navActions.innerHTML = `
+                <span class="welcome-user">
+                    Welcome, ${escapeHTML(user.full_name)}
+                </span>
+
+                <button type="button" class="btn-login" id="logoutButton">
+                    Logout
+                </button>
+
+                <a href="report.html" class="btn btn-primary nav-report">
+                    <i data-lucide="plus-circle"></i>
+                    Report an Issue
+                </a>
+            `;
+
+            document.getElementById("logoutButton")
+                .addEventListener("click", function () {
+
+                    localStorage.removeItem("streetSyncUser");
+
+                    window.location.href = "index.html";
+
+                });
+
+        } catch (error) {
+
+            localStorage.removeItem("streetSyncUser");
+
+        }
+
+    }
+
+    initializeIcons();
+}
+
+// Safely display the user's name
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function (character) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[character];
+    });
+}
+
+// 7. Run navbar update
+updateNavbar();
+
+// 8. Initialize all page icons
 initializeIcons();
 
-// 7. Confirmation in browser console
+// 9. Confirmation in browser console
 console.log("StreetSync JavaScript loaded successfully!");

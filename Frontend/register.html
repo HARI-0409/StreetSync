@@ -456,78 +456,127 @@
     </footer>
 
 
-    <script>
-        // Initialize icons
-        if (window.lucide) {
-            window.lucide.createIcons();
+    
+<script>
+    // Initialize Lucide icons
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+
+    // Update footer year
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+    const registerForm = document.getElementById("registerForm");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const message = document.getElementById("message");
+
+    // Show and hide passwords
+    document.querySelectorAll(".toggle-password").forEach(button => {
+        button.addEventListener("click", function () {
+            const target = document.getElementById(this.dataset.target);
+            const isHidden = target.type === "password";
+
+            target.type = isHidden ? "text" : "password";
+
+            this.setAttribute(
+                "aria-label",
+                isHidden ? "Hide password" : "Show password"
+            );
+
+            this.innerHTML = isHidden
+                ? '<i data-lucide="eye-off"></i>'
+                : '<i data-lucide="eye"></i>';
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        });
+    });
+
+    // Registration API connection
+    registerForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        message.className = "message";
+        message.textContent = "";
+
+        if (!registerForm.checkValidity()) {
+            registerForm.reportValidity();
+            return;
         }
 
-        // Current year
-        document.getElementById("currentYear").textContent =
-            new Date().getFullYear();
-
-        const registerForm = document.getElementById("registerForm");
-        const password = document.getElementById("password");
-        const confirmPassword = document.getElementById("confirmPassword");
-        const message = document.getElementById("message");
-
-        // Show and hide passwords
-        document.querySelectorAll(".toggle-password").forEach(button => {
-
-            button.addEventListener("click", function() {
-
-                const target = document.getElementById(
-                    this.dataset.target
-                );
-
-                const isHidden = target.type === "password";
-
-                target.type = isHidden ? "text" : "password";
-
-                this.setAttribute(
-                    "aria-label",
-                    isHidden ? "Hide password" : "Show password"
-                );
-
-                this.innerHTML = isHidden
-                    ? '<i data-lucide="eye-off"></i>'
-                    : '<i data-lucide="eye"></i>';
-
-                if (window.lucide) {
-                    window.lucide.createIcons();
-                }
-            });
-
-        });
-
-        // Registration form validation
-        registerForm.addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            message.className = "message";
-
-            if (!registerForm.checkValidity()) {
-                registerForm.reportValidity();
-                return;
-            }
-
-            if (password.value !== confirmPassword.value) {
-
-                message.textContent =
-                    "Passwords do not match. Please check and try again.";
-
-                message.classList.add("error");
-                return;
-            }
-
+        if (password.value !== confirmPassword.value) {
             message.textContent =
-                "Registration form validated successfully! Account creation and database storage will work after the backend is connected.";
+                "Passwords do not match. Please check and try again.";
+            message.classList.add("error");
+            return;
+        }
 
-            message.classList.add("success");
-        });
+        const submitButton = registerForm.querySelector(
+            'button[type="submit"]'
+        );
 
-    </script>
+        submitButton.disabled = true;
+        submitButton.textContent = "Creating Account...";
+
+        const userData = {
+            full_name: document.getElementById("fullName").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            password: password.value
+        };
+
+        try {
+            const response = await fetch(
+                "http://127.0.0.1:5000/api/register",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(userData)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Registration failed.");
+            }
+
+          message.textContent =
+    "Account created successfully! Redirecting to login...";
+
+message.classList.add("success");
+
+registerForm.reset();
+
+setTimeout(() => {
+    window.location.href = "login.html";
+}, 1500);
+
+        } catch (error) {
+            message.textContent =
+                error.message === "Failed to fetch"
+                    ? "Cannot connect to the server. Please make sure Flask is running."
+                    : error.message;
+
+            message.classList.add("error");
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.innerHTML =
+                'Create Account <i data-lucide="arrow-right"></i>';
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        }
+    });
+</script>
+
 
 </body>
 </html>

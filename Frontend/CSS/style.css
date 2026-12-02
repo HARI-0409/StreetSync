@@ -1333,3 +1333,57 @@ button {
         font-size: 14px;
     }
 }
+
+/* =========================================
+   LOGGED-IN NAVBAR ALIGNMENT
+========================================= */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    flex-wrap: nowrap;
+}
+
+.welcome-user {
+    color: #5267e9;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.nav-actions .btn-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1px solid #dfe3ee;
+    border-radius: 9px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.nav-actions .nav-report {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .nav-actions {
+        gap: 8px;
+    }
+
+    .welcome-user {
+        font-size: 12px;
+    }
+}

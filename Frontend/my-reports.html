@@ -5,12 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="View and track your submitted road issue reports on StreetSync.">
+
     <title>My Reports | StreetSync</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="icon" href="data:,">
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -313,12 +316,14 @@
             font-family: 'Outfit', sans-serif;
             font-size: 15px;
             margin-bottom: 6px;
+            overflow-wrap: anywhere;
         }
 
         .issue-details p {
             color: #818ba0;
             font-size: 12px;
-            line-height: 1.6;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
         }
 
         .issue-id {
@@ -374,6 +379,30 @@
 
         .empty-state p {
             font-size: 13px;
+        }
+
+        .message {
+            display: none;
+            padding: 14px;
+            margin-bottom: 18px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.error {
+            background: #fdecec;
+            color: #b42318;
+        }
+
+        .message.loading {
+            display: block;
+            background: #eef0ff;
+            color: #5267e9;
         }
 
         .footer {
@@ -475,6 +504,7 @@
                 <span class="logo-icon">
                     <i data-lucide="route"></i>
                 </span>
+
                 <span>Street<span class="logo-highlight">Sync</span></span>
             </a>
 
@@ -514,7 +544,7 @@
                     <i data-lucide="clipboard-list"></i>
                 </div>
                 <div>
-                    <strong id="totalCount">4</strong>
+                    <strong id="totalCount">0</strong>
                     <span>Total Reports</span>
                 </div>
             </div>
@@ -524,7 +554,7 @@
                     <i data-lucide="clock"></i>
                 </div>
                 <div>
-                    <strong id="pendingCount">1</strong>
+                    <strong id="pendingCount">0</strong>
                     <span>Pending</span>
                 </div>
             </div>
@@ -534,7 +564,7 @@
                     <i data-lucide="activity"></i>
                 </div>
                 <div>
-                    <strong id="progressCount">2</strong>
+                    <strong id="progressCount">0</strong>
                     <span>In Progress</span>
                 </div>
             </div>
@@ -544,7 +574,7 @@
                     <i data-lucide="check-circle"></i>
                 </div>
                 <div>
-                    <strong id="resolvedCount">1</strong>
+                    <strong id="resolvedCount">0</strong>
                     <span>Resolved</span>
                 </div>
             </div>
@@ -558,10 +588,11 @@
             <div class="panel-heading">
                 <div>
                     <h2>Your Submitted Issues</h2>
-                    <p>Sample reports for the frontend demonstration</p>
+                    <p>Reports retrieved from the StreetSync database</p>
                 </div>
             </div>
 
+            <div id="pageMessage" class="message" role="status" aria-live="polite"></div>
 
             <!-- SEARCH AND FILTER -->
             <div class="filters">
@@ -583,92 +614,15 @@
             </div>
 
 
-            <!-- REPORT ITEMS -->
-            <div class="report-list" id="reportList">
-
-                <article class="report-item" data-status="Pending">
-
-                    <div class="report-info">
-                        <div class="issue-icon">
-                            <i data-lucide="construction"></i>
-                        </div>
-
-                        <div class="issue-details">
-                            <h3>Large Pothole Near Bus Stop</h3>
-                            <p>Potholes · Main Road, Pollachi</p>
-                            <span class="issue-id">Report ID: SS-1001</span>
-                        </div>
-                    </div>
-
-                    <span class="report-status status-pending">Pending</span>
-
-                </article>
-
-
-                <article class="report-item" data-status="In Progress">
-
-                    <div class="report-info">
-                        <div class="issue-icon">
-                            <i data-lucide="lightbulb"></i>
-                        </div>
-
-                        <div class="issue-details">
-                            <h3>Street Light Not Working</h3>
-                            <p>Street Lighting · Market Road</p>
-                            <span class="issue-id">Report ID: SS-1002</span>
-                        </div>
-                    </div>
-
-                    <span class="report-status status-progress">In Progress</span>
-
-                </article>
-
-
-                <article class="report-item" data-status="Resolved">
-
-                    <div class="report-info">
-                        <div class="issue-icon">
-                            <i data-lucide="waves"></i>
-                        </div>
-
-                        <div class="issue-details">
-                            <h3>Waterlogging After Rain</h3>
-                            <p>Waterlogging · Railway Station Road</p>
-                            <span class="issue-id">Report ID: SS-1003</span>
-                        </div>
-                    </div>
-
-                    <span class="report-status status-resolved">Resolved</span>
-
-                </article>
-
-
-                <article class="report-item" data-status="In Progress">
-
-                    <div class="report-info">
-                        <div class="issue-icon">
-                            <i data-lucide="road"></i>
-                        </div>
-
-                        <div class="issue-details">
-                            <h3>Damaged Road Surface</h3>
-                            <p>Damaged Roads · Town Hall Area</p>
-                            <span class="issue-id">Report ID: SS-1004</span>
-                        </div>
-                    </div>
-
-                    <span class="report-status status-progress">In Progress</span>
-
-                </article>
-
-            </div>
+            <!-- DATABASE REPORTS WILL APPEAR HERE -->
+            <div class="report-list" id="reportList"></div>
 
 
             <!-- EMPTY STATE -->
             <div class="empty-state" id="emptyState">
-                <i data-lucide="search-x"></i>
+                <i data-lucide="clipboard-list"></i>
                 <h3>No reports found</h3>
-                <p>Try changing your search or status filter.</p>
+                <p>You haven't submitted any reports matching these filters.</p>
             </div>
 
         </section>
@@ -685,54 +639,278 @@
 
     <!-- JAVASCRIPT -->
     <script>
-        // Initialize icons
+
+        // =========================================
+        // 1. INITIALIZE PAGE
+        // =========================================
+
         if (window.lucide) {
             window.lucide.createIcons();
         }
 
-        // Current year
         document.getElementById("currentYear").textContent =
             new Date().getFullYear();
 
+        const reportList = document.getElementById("reportList");
         const searchInput = document.getElementById("searchInput");
         const statusFilter = document.getElementById("statusFilter");
-        const reportItems = document.querySelectorAll(".report-item");
         const emptyState = document.getElementById("emptyState");
+        const pageMessage = document.getElementById("pageMessage");
 
-        // Update statistics using the displayed sample reports
+        let allReports = [];
+
+
+        // =========================================
+        // 2. CHECK LOGGED-IN USER
+        // =========================================
+
+        function getLoggedInUser() {
+            const savedUser = localStorage.getItem("streetSyncUser");
+
+            if (!savedUser) {
+                window.location.href = "login.html";
+                return null;
+            }
+
+            try {
+                const user = JSON.parse(savedUser);
+
+                if (!user || !Number.isInteger(Number(user.id)) || Number(user.id) <= 0) {
+                    localStorage.removeItem("streetSyncUser");
+                    window.location.href = "login.html";
+                    return null;
+                }
+
+                return user;
+
+            } catch (error) {
+                localStorage.removeItem("streetSyncUser");
+                window.location.href = "login.html";
+                return null;
+            }
+        }
+
+
+        // =========================================
+        // 3. DISPLAY MESSAGE
+        // =========================================
+
+        function showMessage(message, type) {
+            pageMessage.textContent = message;
+            pageMessage.className = "message show " + type;
+        }
+
+
+        // =========================================
+        // 4. FORMAT DATE
+        // =========================================
+
+        function formatDate(dateValue) {
+            if (!dateValue) {
+                return "Date unavailable";
+            }
+
+            const date = new Date(dateValue.replace(" ", "T"));
+
+            if (Number.isNaN(date.getTime())) {
+                return dateValue;
+            }
+
+            return date.toLocaleString("en-IN", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+        }
+
+
+        // =========================================
+        // 5. GET STATUS CLASS
+        // =========================================
+
+        function getStatusClass(status) {
+            const normalized = String(status || "").toLowerCase();
+
+            if (normalized === "resolved") {
+                return "status-resolved";
+            }
+
+            if (normalized === "in progress") {
+                return "status-progress";
+            }
+
+            return "status-pending";
+        }
+
+
+        // =========================================
+        // 6. GET CATEGORY ICON
+        // =========================================
+
+        function getCategoryIcon(category) {
+            const value = String(category || "").toLowerCase();
+
+            if (value.includes("pothole") || value.includes("damaged")) {
+                return "construction";
+            }
+
+            if (value.includes("lighting")) {
+                return "lightbulb";
+            }
+
+            if (value.includes("water")) {
+                return "waves";
+            }
+
+            if (value.includes("safety")) {
+                return "shield-alert";
+            }
+
+            if (value.includes("footpath")) {
+                return "footprints";
+            }
+
+            if (value.includes("signboard")) {
+                return "signpost";
+            }
+
+            return "alert-circle";
+        }
+
+
+        // =========================================
+        // 7. UPDATE STATISTICS
+        // =========================================
+
         function updateStatistics() {
             let pending = 0;
             let progress = 0;
             let resolved = 0;
 
-            reportItems.forEach(function(item) {
-                const status = item.dataset.status;
+            allReports.forEach(function(report) {
+                const status = String(report.status || "").toLowerCase();
 
-                if (status === "Pending") pending++;
-                if (status === "In Progress") progress++;
-                if (status === "Resolved") resolved++;
+                if (status === "pending") {
+                    pending++;
+                } else if (status === "in progress") {
+                    progress++;
+                } else if (status === "resolved") {
+                    resolved++;
+                }
             });
 
             document.getElementById("totalCount").textContent =
-                reportItems.length;
+                allReports.length;
 
             document.getElementById("pendingCount").textContent = pending;
             document.getElementById("progressCount").textContent = progress;
             document.getElementById("resolvedCount").textContent = resolved;
         }
 
-        // Search and status filtering
+
+        // =========================================
+        // 8. CREATE REPORT ITEM
+        // =========================================
+
+        function createReportItem(report) {
+            const article = document.createElement("article");
+            article.className = "report-item";
+
+            const info = document.createElement("div");
+            info.className = "report-info";
+
+            const iconBox = document.createElement("div");
+            iconBox.className = "issue-icon";
+
+            const icon = document.createElement("i");
+            icon.setAttribute("data-lucide", getCategoryIcon(report.category));
+
+            iconBox.appendChild(icon);
+
+            const details = document.createElement("div");
+            details.className = "issue-details";
+
+            const title = document.createElement("h3");
+            title.textContent = report.title || "Untitled Report";
+
+            const description = document.createElement("p");
+            description.textContent =
+                (report.category || "Other") +
+                " · " +
+                (report.severity || "Not specified") +
+                " Severity" +
+                " · " +
+                (report.location || "Location unavailable");
+
+            const date = document.createElement("p");
+            date.textContent = "Submitted: " + formatDate(report.created_at);
+
+            const reportId = document.createElement("span");
+            reportId.className = "issue-id";
+            reportId.textContent = "Report ID: SS-" + report.id;
+
+            details.appendChild(title);
+            details.appendChild(description);
+            details.appendChild(date);
+            details.appendChild(reportId);
+
+            info.appendChild(iconBox);
+            info.appendChild(details);
+
+            const status = document.createElement("span");
+            status.className =
+                "report-status " + getStatusClass(report.status);
+
+            status.textContent = report.status || "Pending";
+
+            article.appendChild(info);
+            article.appendChild(status);
+
+            article.dataset.status = report.status || "Pending";
+
+            return article;
+        }
+
+
+        // =========================================
+        // 9. DISPLAY REPORTS
+        // =========================================
+
+        function displayReports(reports) {
+            reportList.replaceChildren();
+
+            reports.forEach(function(report) {
+                reportList.appendChild(createReportItem(report));
+            });
+
+            filterReports();
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        }
+
+
+        // =========================================
+        // 10. SEARCH AND FILTER
+        // =========================================
+
         function filterReports() {
             const searchText = searchInput.value.toLowerCase().trim();
             const selectedStatus = statusFilter.value;
 
+            const items = reportList.querySelectorAll(".report-item");
+
             let visibleCount = 0;
 
-            reportItems.forEach(function(item) {
+            items.forEach(function(item) {
                 const text = item.textContent.toLowerCase();
                 const status = item.dataset.status;
 
                 const matchesSearch = text.includes(searchText);
+
                 const matchesStatus =
                     selectedStatus === "all" ||
                     status === selectedStatus;
@@ -748,12 +926,81 @@
 
             emptyState.style.display =
                 visibleCount === 0 ? "block" : "none";
+
+            if (allReports.length === 0) {
+                emptyState.querySelector("h3").textContent =
+                    "No reports submitted yet";
+
+                emptyState.querySelector("p").textContent =
+                    "Click Report New Issue to submit your first road issue.";
+            } else {
+                emptyState.querySelector("h3").textContent =
+                    "No reports found";
+
+                emptyState.querySelector("p").textContent =
+                    "Try changing your search or status filter.";
+            }
         }
 
         searchInput.addEventListener("input", filterReports);
         statusFilter.addEventListener("change", filterReports);
 
-        updateStatistics();
+
+        // =========================================
+        // 11. FETCH REPORTS FROM FLASK
+        // =========================================
+
+        async function loadReports() {
+            const user = getLoggedInUser();
+
+            if (!user) {
+                return;
+            }
+
+            showMessage("Loading your reports...", "loading");
+
+            try {
+                const response = await fetch(
+                    "http://127.0.0.1:5000/api/reports/" +
+                    encodeURIComponent(user.id)
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message || "Unable to load your reports."
+                    );
+                }
+
+                if (!Array.isArray(result.reports)) {
+                    throw new Error("Invalid report data received from server.");
+                }
+
+                allReports = result.reports;
+
+                updateStatistics();
+                displayReports(allReports);
+
+                pageMessage.className = "message";
+
+            } catch (error) {
+                showMessage(
+                    error.message === "Failed to fetch"
+                        ? "Cannot connect to the StreetSync server. Please check whether Flask is running."
+                        : error.message,
+                    "error"
+                );
+            }
+        }
+
+
+        // =========================================
+        // 12. START PAGE
+        // =========================================
+
+        loadReports();
+
     </script>
 
 </body>
