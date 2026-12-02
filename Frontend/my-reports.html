@@ -1,0 +1,760 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Reports | StreetSync</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:,">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f8ff;
+            color: #17213c;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .header {
+            background: #ffffff;
+            border-bottom: 1px solid #e9ebf3;
+        }
+
+        .header-inner {
+            max-width: 1150px;
+            margin: auto;
+            padding: 16px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #5267e9;
+            font-family: 'Outfit', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: linear-gradient(135deg, #5267e9, #8058e8);
+            border-radius: 12px;
+        }
+
+        .logo-icon svg {
+            width: 23px;
+        }
+
+        .logo-highlight {
+            color: #8058e8;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #5267e9;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .container {
+            width: min(1100px, calc(100% - 36px));
+            margin: auto;
+        }
+
+        .main {
+            padding: 48px 0 70px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #5267e9;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(28px, 4vw, 38px);
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #778198;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .report-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 19px;
+            border-radius: 10px;
+            color: white;
+            background: linear-gradient(135deg, #5267e9, #8058e8);
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .report-button svg {
+            width: 17px;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 22px 18px;
+            background: white;
+            border: 1px solid #e9ebf3;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(47, 64, 145, 0.04);
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+        }
+
+        .stat-icon svg {
+            width: 21px;
+        }
+
+        .stat-total {
+            color: #5267e9;
+            background: #eef0ff;
+        }
+
+        .stat-pending {
+            color: #d58a2e;
+            background: #fff5e8;
+        }
+
+        .stat-progress {
+            color: #388acb;
+            background: #eaf5ff;
+        }
+
+        .stat-resolved {
+            color: #259b70;
+            background: #e9f8f1;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 25px;
+        }
+
+        .stat-card span {
+            display: block;
+            margin-top: 3px;
+            color: #818ba0;
+            font-size: 12px;
+        }
+
+        /* REPORT LIST */
+
+        .reports-panel {
+            padding: 25px;
+            background: white;
+            border: 1px solid #e9ebf3;
+            border-radius: 17px;
+            box-shadow: 0 8px 25px rgba(47, 64, 145, 0.04);
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 23px;
+        }
+
+        .panel-heading h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 21px;
+        }
+
+        .panel-heading p {
+            color: #818ba0;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .filters input,
+        .filters select {
+            min-width: 0;
+            padding: 12px 13px;
+            border: 1px solid #e0e4ef;
+            border-radius: 9px;
+            background: white;
+            color: #27324b;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .filters input {
+            flex: 1;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            border-color: #6574ed;
+        }
+
+        .report-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .report-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 19px;
+            border: 1px solid #edf0f6;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+
+        .report-item:hover {
+            border-color: #d6dcff;
+            background: #fcfcff;
+        }
+
+        .report-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 0;
+        }
+
+        .issue-icon {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            color: #5267e9;
+            background: #eef0ff;
+            border-radius: 12px;
+        }
+
+        .issue-icon svg {
+            width: 21px;
+        }
+
+        .issue-details {
+            min-width: 0;
+        }
+
+        .issue-details h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .issue-details p {
+            color: #818ba0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .issue-id {
+            display: inline-block;
+            margin-top: 5px;
+            color: #5267e9;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .report-status {
+            flex-shrink: 0;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status-pending {
+            color: #b97920;
+            background: #fff4e4;
+        }
+
+        .status-progress {
+            color: #277bb9;
+            background: #e9f5ff;
+        }
+
+        .status-resolved {
+            color: #23845f;
+            background: #e7f7ef;
+        }
+
+        .empty-state {
+            display: none;
+            padding: 45px 15px;
+            text-align: center;
+            color: #818ba0;
+        }
+
+        .empty-state svg {
+            width: 42px;
+            height: 42px;
+            margin-bottom: 12px;
+            color: #a0a9c0;
+        }
+
+        .empty-state h3 {
+            color: #27324b;
+            margin-bottom: 7px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+        }
+
+        .footer {
+            padding: 22px;
+            background: white;
+            border-top: 1px solid #e9ebf3;
+            color: #8992a6;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header-inner {
+                padding: 13px 16px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .main {
+                padding-top: 35px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .report-button {
+                width: 100%;
+            }
+
+            .reports-panel {
+                padding: 18px 13px;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .filters input,
+            .filters select {
+                width: 100%;
+            }
+
+            .report-item {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .report-status {
+                margin-left: 61px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .stats-grid {
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 14px 10px;
+                gap: 9px;
+            }
+
+            .stat-icon {
+                width: 35px;
+                height: 35px;
+            }
+
+            .stat-card strong {
+                font-size: 21px;
+            }
+
+            .stat-card span {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">
+                    <i data-lucide="route"></i>
+                </span>
+                <span>Street<span class="logo-highlight">Sync</span></span>
+            </a>
+
+            <a href="index.html" class="back-link">
+                <i data-lucide="arrow-left"></i>
+                Back to Home
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="main container">
+
+        <section class="page-heading">
+
+            <div>
+                <div class="eyebrow">YOUR COMMUNITY CONTRIBUTION</div>
+                <h1>My Reports</h1>
+                <p>View your reported road issues and follow their progress.</p>
+            </div>
+
+            <a href="report.html" class="report-button">
+                <i data-lucide="plus-circle"></i>
+                Report New Issue
+            </a>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon stat-total">
+                    <i data-lucide="clipboard-list"></i>
+                </div>
+                <div>
+                    <strong id="totalCount">4</strong>
+                    <span>Total Reports</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon stat-pending">
+                    <i data-lucide="clock"></i>
+                </div>
+                <div>
+                    <strong id="pendingCount">1</strong>
+                    <span>Pending</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon stat-progress">
+                    <i data-lucide="activity"></i>
+                </div>
+                <div>
+                    <strong id="progressCount">2</strong>
+                    <span>In Progress</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon stat-resolved">
+                    <i data-lucide="check-circle"></i>
+                </div>
+                <div>
+                    <strong id="resolvedCount">1</strong>
+                    <span>Resolved</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+        <section class="reports-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Your Submitted Issues</h2>
+                    <p>Sample reports for the frontend demonstration</p>
+                </div>
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="filters">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search reports..."
+                    aria-label="Search reports"
+                >
+
+                <select id="statusFilter" aria-label="Filter by status">
+                    <option value="all">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+
+            </div>
+
+
+            <!-- REPORT ITEMS -->
+            <div class="report-list" id="reportList">
+
+                <article class="report-item" data-status="Pending">
+
+                    <div class="report-info">
+                        <div class="issue-icon">
+                            <i data-lucide="construction"></i>
+                        </div>
+
+                        <div class="issue-details">
+                            <h3>Large Pothole Near Bus Stop</h3>
+                            <p>Potholes · Main Road, Pollachi</p>
+                            <span class="issue-id">Report ID: SS-1001</span>
+                        </div>
+                    </div>
+
+                    <span class="report-status status-pending">Pending</span>
+
+                </article>
+
+
+                <article class="report-item" data-status="In Progress">
+
+                    <div class="report-info">
+                        <div class="issue-icon">
+                            <i data-lucide="lightbulb"></i>
+                        </div>
+
+                        <div class="issue-details">
+                            <h3>Street Light Not Working</h3>
+                            <p>Street Lighting · Market Road</p>
+                            <span class="issue-id">Report ID: SS-1002</span>
+                        </div>
+                    </div>
+
+                    <span class="report-status status-progress">In Progress</span>
+
+                </article>
+
+
+                <article class="report-item" data-status="Resolved">
+
+                    <div class="report-info">
+                        <div class="issue-icon">
+                            <i data-lucide="waves"></i>
+                        </div>
+
+                        <div class="issue-details">
+                            <h3>Waterlogging After Rain</h3>
+                            <p>Waterlogging · Railway Station Road</p>
+                            <span class="issue-id">Report ID: SS-1003</span>
+                        </div>
+                    </div>
+
+                    <span class="report-status status-resolved">Resolved</span>
+
+                </article>
+
+
+                <article class="report-item" data-status="In Progress">
+
+                    <div class="report-info">
+                        <div class="issue-icon">
+                            <i data-lucide="road"></i>
+                        </div>
+
+                        <div class="issue-details">
+                            <h3>Damaged Road Surface</h3>
+                            <p>Damaged Roads · Town Hall Area</p>
+                            <span class="issue-id">Report ID: SS-1004</span>
+                        </div>
+                    </div>
+
+                    <span class="report-status status-progress">In Progress</span>
+
+                </article>
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+            <div class="empty-state" id="emptyState">
+                <i data-lucide="search-x"></i>
+                <h3>No reports found</h3>
+                <p>Try changing your search or status filter.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © <span id="currentYear"></span> StreetSync.
+        Connecting People. Improving Roads.
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Initialize icons
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+
+        // Current year
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        const searchInput = document.getElementById("searchInput");
+        const statusFilter = document.getElementById("statusFilter");
+        const reportItems = document.querySelectorAll(".report-item");
+        const emptyState = document.getElementById("emptyState");
+
+        // Update statistics using the displayed sample reports
+        function updateStatistics() {
+            let pending = 0;
+            let progress = 0;
+            let resolved = 0;
+
+            reportItems.forEach(function(item) {
+                const status = item.dataset.status;
+
+                if (status === "Pending") pending++;
+                if (status === "In Progress") progress++;
+                if (status === "Resolved") resolved++;
+            });
+
+            document.getElementById("totalCount").textContent =
+                reportItems.length;
+
+            document.getElementById("pendingCount").textContent = pending;
+            document.getElementById("progressCount").textContent = progress;
+            document.getElementById("resolvedCount").textContent = resolved;
+        }
+
+        // Search and status filtering
+        function filterReports() {
+            const searchText = searchInput.value.toLowerCase().trim();
+            const selectedStatus = statusFilter.value;
+
+            let visibleCount = 0;
+
+            reportItems.forEach(function(item) {
+                const text = item.textContent.toLowerCase();
+                const status = item.dataset.status;
+
+                const matchesSearch = text.includes(searchText);
+                const matchesStatus =
+                    selectedStatus === "all" ||
+                    status === selectedStatus;
+
+                const shouldShow = matchesSearch && matchesStatus;
+
+                item.style.display = shouldShow ? "flex" : "none";
+
+                if (shouldShow) {
+                    visibleCount++;
+                }
+            });
+
+            emptyState.style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+        searchInput.addEventListener("input", filterReports);
+        statusFilter.addEventListener("change", filterReports);
+
+        updateStatistics();
+    </script>
+
+</body>
+</html>

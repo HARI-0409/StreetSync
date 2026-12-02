@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StreetSync | Safer Roads, Stronger Communities</title>
+
+    <meta name="description"
+          content="StreetSync connects citizens with road safety solutions. Report road problems, track complaints and build safer communities.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">
+                    <i data-lucide="route"></i>
+                </span>
+                <span>Street<span class="logo-highlight">Sync</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="active">Home</a>
+                <a href="#issues">Road Issues</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#about">About Us</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="login.html" class="btn-login">Login</a>
+                <a href="report.html" class="btn btn-primary nav-report">
+                    <i data-lucide="plus-circle"></i>
+                    Report an Issue
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-glow glow-one"></div>
+            <div class="hero-glow glow-two"></div>
+
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        <span class="live-dot"></span>
+                        A smarter way to improve our roads
+                    </div>
+
+                    <h1>
+                        Better Roads.
+                        <span>Safer Journeys.</span>
+                        <span class="gradient-text">Stronger Communities.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Your voice can make a difference. Report road-related
+                        problems, track their progress and help build safer
+                        communities for everyone.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="report.html" class="btn btn-primary">
+                            Report a Road Issue
+                            <i data-lucide="arrow-up-right"></i>
+                        </a>
+
+                        <a href="#how-it-works" class="btn btn-outline">
+                            <i data-lucide="play-circle"></i>
+                            How It Works
+                        </a>
+                    </div>
+
+                    <div class="hero-trust">
+                        <div class="trust-icon">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <p>
+                            <strong>Every voice matters.</strong>
+                            Together, we create safer streets.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- HERO VISUAL -->
+                <div class="hero-visual">
+
+                    <div class="visual-card main-visual-card">
+
+                        <div class="visual-header">
+                            <div>
+                                <span class="visual-label">COMMUNITY SAFETY</span>
+                                <h3>Road Watch</h3>
+                            </div>
+
+                            <span class="visual-status">
+                                <span class="live-dot"></span>
+                                Live concept
+                            </span>
+                        </div>
+
+                        <div class="road-illustration">
+                            <div class="road">
+                                <div class="road-lines"></div>
+                            </div>
+
+                            <div class="map-pin pin-one">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+
+                            <div class="map-pin pin-two">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+
+                            <div class="map-pin pin-three">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+
+                            <div class="map-label label-one">
+                                Road Damage
+                            </div>
+
+                            <div class="map-label label-two">
+                                Street Lighting
+                            </div>
+                        </div>
+
+                        <div class="visual-footer">
+                            <div>
+                                <span class="visual-label">OUR MISSION</span>
+                                <h4>Every issue deserves attention.</h4>
+                            </div>
+
+                            <div class="visual-footer-icon">
+                                <i data-lucide="shield-check"></i>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="floating-card floating-card-top">
+                        <div class="floating-icon purple-icon">
+                            <i data-lucide="map-pin"></i>
+                        </div>
+                        <div>
+                            <strong>Report</strong>
+                            <span>Raise your voice</span>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-card-bottom">
+                        <div class="floating-icon green-icon">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <div>
+                            <strong>Track</strong>
+                            <span>Stay informed</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- INTRODUCTION STRIP -->
+        <section class="intro-strip">
+            <div class="container intro-content">
+                <div>
+                    <span class="section-eyebrow">THE POWER OF COMMUNITY</span>
+                    <h2>Small reports. <span>Big changes.</span></h2>
+                </div>
+
+                <p>
+                    From damaged roads to poor street lighting,
+                    every reported problem is an opportunity to make
+                    our surroundings safer.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- ROAD ISSUES SECTION -->
+        <section class="issues-section section-padding" id="issues">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-eyebrow">WHAT CAN YOU REPORT?</span>
+
+                    <h2>
+                        Every road problem
+                        <span class="gradient-text">deserves attention.</span>
+                    </h2>
+
+                    <p>
+                        Identify a problem, report it and help your
+                        community move towards safer roads.
+                    </p>
+                </div>
+
+
+                <div class="issues-grid">
+
+                    <article class="issue-card">
+                        <div class="issue-icon purple-bg">
+                            <i data-lucide="circle-alert"></i>
+                        </div>
+                        <h3>Potholes</h3>
+                        <p>Report potholes and dangerous road surfaces.</p>
+                    </article>
+
+                    <article class="issue-card">
+                        <div class="issue-icon blue-bg">
+                            <i data-lucide="construction"></i>
+                        </div>
+                        <h3>Damaged Roads</h3>
+                        <p>Identify broken roads and damaged surfaces.</p>
+                    </article>
+
+                    <article class="issue-card">
+                        <div class="issue-icon orange-bg">
+                            <i data-lucide="lightbulb"></i>
+                        </div>
+                        <h3>Street Lighting</h3>
+                        <p>Report broken lights and poorly lit streets.</p>
+                    </article>
+
+                    <article class="issue-card">
+                        <div class="issue-icon cyan-bg">
+                            <i data-lucide="cloud-rain"></i>
+                        </div>
+                        <h3>Waterlogging</h3>
+                        <p>Report flooded roads and drainage problems.</p>
+                    </article>
+
+                    <article class="issue-card">
+                        <div class="issue-icon pink-bg">
+                            <i data-lucide="traffic-cone"></i>
+                        </div>
+                        <h3>Road Safety</h3>
+                        <p>Identify missing signs and unsafe road conditions.</p>
+                    </article>
+
+                    <article class="issue-card">
+                        <div class="issue-icon green-bg">
+                            <i data-lucide="footprints"></i>
+                        </div>
+                        <h3>Footpath Damage</h3>
+                        <p>Report damaged pavements and pedestrian paths.</p>
+                    </article>
+
+                    <article class="issue-card">
+                        <div class="issue-icon yellow-bg">
+                            <i data-lucide="signpost"></i>
+                        </div>
+                        <h3>Road Signboards</h3>
+                        <p>Report missing, broken or unclear road signs.</p>
+                    </article>
+
+                    <article class="issue-card">
+                        <div class="issue-icon purple-bg">
+                            <i data-lucide="plus-circle"></i>
+                        </div>
+                        <h3>Other Issues</h3>
+                        <p>Report any other problem affecting road safety.</p>
+                    </article>
+
+                </div>
+
+                <div class="issues-cta">
+                    <a href="report.html" class="btn btn-primary">
+                        Report Any Road Issue
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="how-section section-padding" id="how-it-works">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-eyebrow">SIMPLE. TRANSPARENT. COMMUNITY-DRIVEN.</span>
+
+                    <h2>
+                        From reporting
+                        <span class="gradient-text">to resolution.</span>
+                    </h2>
+
+                    <p>
+                        Making road issue reporting simple and transparent
+                        for every citizen.
+                    </p>
+                </div>
+
+
+                <div class="steps-grid">
+
+                    <article class="step-card">
+                        <div class="step-number">01</div>
+                        <div class="step-icon">
+                            <i data-lucide="file-plus-2"></i>
+                        </div>
+                        <h3>Report</h3>
+                        <p>
+                            Describe the road problem, add a photograph
+                            and provide its location.
+                        </p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-number">02</div>
+                        <div class="step-icon">
+                            <i data-lucide="clipboard-list"></i>
+                        </div>
+                        <h3>Review</h3>
+                        <p>
+                            Reported issues can be reviewed and
+                            prioritized according to their severity.
+                        </p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-number">03</div>
+                        <div class="step-icon">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <h3>Track</h3>
+                        <p>
+                            Citizens can follow complaint progress
+                            through status updates.
+                        </p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-number">04</div>
+                        <div class="step-icon">
+                            <i data-lucide="check-circle-2"></i>
+                        </div>
+                        <h3>Resolve</h3>
+                        <p>
+                            The responsible authority can update the
+                            issue status when action is completed.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section section-padding" id="about">
+
+            <div class="container about-grid">
+
+                <div class="about-content">
+
+                    <span class="section-eyebrow">WHY STREETSYNC?</span>
+
+                    <h2>
+                        Your voice can
+                        <span class="gradient-text">change the streets.</span>
+                    </h2>
+
+                    <p>
+                        Road safety is a shared responsibility.
+                        StreetSync aims to bridge the communication
+                        gap between citizens and the authorities
+                        responsible for road maintenance.
+                    </p>
+
+                    <div class="about-points">
+
+                        <div class="about-point">
+                            <i data-lucide="check-circle"></i>
+                            <span>Simple and accessible issue reporting</span>
+                        </div>
+
+                        <div class="about-point">
+                            <i data-lucide="check-circle"></i>
+                            <span>Transparent complaint tracking</span>
+                        </div>
+
+                        <div class="about-point">
+                            <i data-lucide="check-circle"></i>
+                            <span>Community participation and awareness</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="about-visual">
+                    <div class="about-visual-inner">
+                        <div class="about-symbol">
+                            <i data-lucide="route"></i>
+                        </div>
+
+                        <h3>Safer roads start with us.</h3>
+
+                        <p>
+                            Every observation matters.
+                            Every report counts.
+                            Every community deserves safer roads.
+                        </p>
+
+                        <div class="about-decoration decoration-one"></div>
+                        <div class="about-decoration decoration-two"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- FINAL CTA -->
+        <section class="cta-section">
+            <div class="container cta-content">
+
+                <span class="section-eyebrow">BE PART OF THE CHANGE</span>
+
+                <h2>
+                    See a road problem?
+                    <span>Speak up.</span>
+                </h2>
+
+                <p>
+                    Your report could be the first step towards
+                    a safer journey for someone.
+                </p>
+
+                <a href="report.html" class="btn btn-white">
+                    Report an Issue
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo footer-logo">
+                    <span class="logo-icon">
+                        <i data-lucide="route"></i>
+                    </span>
+                    <span>Street<span class="logo-highlight">Sync</span></span>
+                </a>
+
+                <p>
+                    Connecting people. Improving roads.
+                    Building safer communities together.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="#home">Home</a>
+                <a href="#issues">Road Issues</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#about">About Us</a>
+            </div>
+
+
+            <div class="footer-links">
+                <h4>Get Started</h4>
+                <a href="report.html">Report an Issue</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Create Account</a>
+            </div>
+
+
+            <div class="footer-contact">
+                <h4>Our Vision</h4>
+                <p>Safer Roads, Stronger Communities.</p>
+                <p class="footer-tagline">
+                    Powered by community participation.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="container footer-bottom">
+            <p>© <span id="currentYear">2026</span> StreetSync. All rights reserved.</p>
+            <p>Built for safer communities.</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>

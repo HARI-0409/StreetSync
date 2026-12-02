@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | StreetSync</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:,">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f8ff;
+            color: #17213c;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            padding: 18px 6%;
+            background: #ffffff;
+            border-bottom: 1px solid #e9ebf3;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #5267e9;
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            color: #ffffff;
+            background: linear-gradient(135deg, #5267e9, #8058e8);
+            border-radius: 12px;
+        }
+
+        .logo-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .logo-highlight {
+            color: #8058e8;
+        }
+
+        .main {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            padding: 45px 18px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 38px;
+            background: #ffffff;
+            border: 1px solid #e9ebf3;
+            border-radius: 20px;
+            box-shadow: 0 18px 55px rgba(47, 64, 145, 0.09);
+        }
+
+        .login-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #5267e9, #8058e8);
+            border-radius: 17px;
+        }
+
+        .login-icon svg {
+            width: 27px;
+            height: 27px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .heading h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 30px;
+            margin-bottom: 9px;
+        }
+
+        .heading p {
+            color: #7b849c;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #27324b;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper > svg {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            width: 18px;
+            height: 18px;
+            color: #929bb0;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 49px;
+            padding: 0 45px;
+            border: 1px solid #dfe3ee;
+            border-radius: 10px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #6574ed;
+            box-shadow: 0 0 0 3px rgba(82, 103, 233, 0.12);
+        }
+
+        .input-wrapper input::placeholder {
+            color: #a0a8ba;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 13px;
+            display: grid;
+            place-items: center;
+            padding: 4px;
+            border: none;
+            background: transparent;
+            color: #929bb0;
+            cursor: pointer;
+            transform: translateY(-50%);
+        }
+
+        .toggle-password svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .login-button {
+            width: 100%;
+            min-height: 51px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #5267e9, #8058e8);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(82, 103, 233, 0.25);
+        }
+
+        .login-button svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .message {
+            display: none;
+            margin-top: 17px;
+            padding: 12px;
+            border-radius: 9px;
+            background: #eaf8f0;
+            color: #23784e;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .register-link {
+            margin-top: 23px;
+            text-align: center;
+            color: #7b849c;
+            font-size: 13px;
+        }
+
+        .register-link a {
+            color: #5267e9;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+            margin-top: 20px;
+            color: #7b849c;
+            text-align: center;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: #5267e9;
+        }
+
+        .footer {
+            padding: 18px;
+            border-top: 1px solid #e9ebf3;
+            background: #ffffff;
+            color: #8992a6;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 14px 18px;
+            }
+
+            .login-card {
+                padding: 28px 21px;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">
+                <i data-lucide="route"></i>
+            </span>
+            <span>Street<span class="logo-highlight">Sync</span></span>
+        </a>
+    </header>
+
+
+    <main class="main">
+
+        <section class="login-card">
+
+            <div class="login-icon">
+                <i data-lucide="user-round"></i>
+            </div>
+
+            <div class="heading">
+                <h1>Welcome Back!</h1>
+                <p>Login to continue making your community safer.</p>
+            </div>
+
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <div class="input-wrapper">
+                        <i data-lucide="mail"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+                        <i data-lucide="lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            minlength="6"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="login-button">
+                    Login to StreetSync
+                    <i data-lucide="arrow-right"></i>
+                </button>
+
+                <div id="message" class="message" role="status" aria-live="polite"></div>
+
+            </form>
+
+
+            <div class="register-link">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </div>
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+        © <span id="currentYear"></span> StreetSync.
+        Connecting People. Improving Roads.
+    </footer>
+
+
+    <script>
+        // Initialize Lucide icons
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+
+        // Current year
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+        const loginForm = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+
+        // Show or hide password
+        togglePassword.addEventListener("click", function () {
+
+            const isHidden = passwordInput.type === "password";
+
+            passwordInput.type = isHidden ? "text" : "password";
+
+            this.setAttribute(
+                "aria-label",
+                isHidden ? "Hide password" : "Show password"
+            );
+
+            this.innerHTML = isHidden
+                ? '<i data-lucide="eye-off"></i>'
+                : '<i data-lucide="eye"></i>';
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        });
+
+        // Frontend demonstration login
+        loginForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (!loginForm.checkValidity()) {
+                loginForm.reportValidity();
+                return;
+            }
+
+            message.textContent =
+                "Your login form is valid! Actual account authentication will work after the backend is connected.";
+
+            message.classList.add("show");
+        });
+    </script>
+
+</body>
+</html>
